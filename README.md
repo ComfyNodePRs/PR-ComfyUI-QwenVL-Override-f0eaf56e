@@ -1,11 +1,11 @@
 # ComfyUI-QwenVL-Override
 
-Adds two new nodes:
+Adds two nodes:
 
 - **QwenVL Override**
 - **QwenVL Override (Advanced)**
 
-They behave like the upstream QwenVL nodes, but add a `preset_prompt_override` text box that can override the dropdown preset at runtime.
+They behave like the upstream QwenVL nodes, but add a `preset_prompt_override` text box that can override the dropdown preset at runtime (without editing upstream `config.json`).
 
 ## Install
 
@@ -13,12 +13,13 @@ They behave like the upstream QwenVL nodes, but add a `preset_prompt_override` t
    - `ComfyUI/custom_nodes/ComfyUI-QwenVL`
 
 2. Install this addon next to it:
-   - place this folder at `ComfyUI/custom_nodes/ComfyUI-QwenVL-Override`
+   - `ComfyUI/custom_nodes/ComfyUI-QwenVL-Override`
 
-3. Restart ComfyUI.
+3. Restart ComfyUI (and hard-refresh your browser).
 
-## How `preset_prompt_override` works
+## Notes
 
-- If empty: uses the dropdown `preset_prompt`
-- If equals a preset name (e.g. `🖼️ Simple Description`): uses that preset template from upstream `config.json`
-- Otherwise: uses the override text as the full instruction
+If outputs ever look “stuck”, this addon forces re-execution when:
+- `preset_prompt`, `custom_prompt`, or `preset_prompt_override` changes
+- relevant generation settings change
+- upstream `config.json` timestamp changes (useful while editing presets)
