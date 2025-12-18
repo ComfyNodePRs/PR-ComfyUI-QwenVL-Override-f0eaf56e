@@ -1,0 +1,4 @@
+GPL-3.0
+
+This addon is intended to be distributed under GPL-3.0 to remain compatible with the upstream ComfyUI-QwenVL project.
+When publishing, include the full GPL-3.0 license text and preserve upstream notices/credits.
